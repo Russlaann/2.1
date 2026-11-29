@@ -92,27 +92,22 @@ digits = {
 
 weekdays = ['понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу', 'воскресенье']
 
-
-dd = int(input('Введите день вашего рождения, в формате DD: '))
-mm = int(input('Введите месяц вашего рождения, в формате MM: '))
-yy = int(input('Введите год вашего рождения, в формате YYYY: '))
-
-def isLeapYear():
+def isLeapYear(yy):
     if yy % 400 == 0 or (yy % 4 == 0 and yy % 100 != 0):
         return f'{yy} год являлся високосным годом'
     return f'{yy} год не являлся високосным годом'
 
-def weekDay():
+def weekDay(yy, mm, dd):
     return f'День недели в который вы родились: {weekdays[datetime.date(yy, mm, dd).weekday()]}'
 
 
-def howOld():
+def howOld(yy, mm, dd):
     td = datetime.date.today()
     if td.month < mm or (td.month == mm and td.day < dd):
         return f'Полных лет: {td.year - yy - 1}'
     return f'Полных лет: {td.year - yy}'
 
-def showDate():
+def showDate(yy, mm, dd):
     print('\033[92m', end='')
     for j in range(6):
         for i in f'{dd:02d} {mm:02d} {yy:04d}':
@@ -120,13 +115,13 @@ def showDate():
         print()
     print('\033[0m', end='')
 
-
-subprocess.run('cls', shell=True)
-print(f'{isLeapYear():^50}')
-print(f'{weekDay():^50}')
-print(f'{howOld():^50}')
-print()
-showDate()
-
-
-    
+if  __name__ == '__main__':
+      dd = int(input('Введите день вашего рождения, в формате DD: '))
+      mm = int(input('Введите месяц вашего рождения, в формате MM: '))
+      yy = int(input('Введите год вашего рождения, в формате YYYY: '))
+      subprocess.run('cls', shell=True)
+      print(f'{isLeapYear(yy):^50}')
+      print(f'{weekDay(yy, mm, dd):^50}')
+      print(f'{howOld(yy, mm, dd):^50}')
+      print()
+      showDate(yy, mm, dd)
